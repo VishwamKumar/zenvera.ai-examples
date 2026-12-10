@@ -77,6 +77,9 @@
     <Project Path="src/Shared/Zenvera.AiExamples.Shared.Hosting/Zenvera.AiExamples.Shared.Hosting.csproj" />
   </Folder>
   <Folder Name="/tests/" />
+  <Folder Name="/tests/Applied/">
+    <Project Path="tests/Applied/Zenvera.AiExamples.Applied.Tests/Zenvera.AiExamples.Applied.Tests.csproj" />
+  </Folder>
   <Folder Name="/tests/Mcp/">
     <Project Path="tests/Mcp/Zenvera.AiExamples.Mcp.Tests/Zenvera.AiExamples.Mcp.Tests.csproj" />
   </Folder>

@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 builder.Services.AddOpenApi();
@@ -35,9 +37,23 @@ app.MapGet("/api/product/aisearch/{term}", async (
     var ids = await semanticSearch.SearchAsync(term);
     return await catalog.GetByIdsAsync(ids);
 });
-app.MapPost("/api/product/discover", async (DiscoveryRequest request, IProductDiscovery discovery)
-    => await discovery.AskAsync(request.Question));
+app.MapPost("/api/product/discover", Program.DiscoverAsync);
 
 app.Run();
 
-internal sealed record DiscoveryRequest(string Question);
+public partial class Program
+{
+    private static async Task<Results<Ok<DiscoveryResult>, BadRequest>> DiscoverAsync(
+        DiscoveryRequest request,
+        IProductDiscovery discovery)
+    {
+        if (string.IsNullOrWhiteSpace(request.Question))
+        {
+            return TypedResults.BadRequest();
+        }
+
+        return TypedResults.Ok(await discovery.AskAsync(request.Question));
+    }
+}
+
+internal sealed record DiscoveryRequest(string? Question);
