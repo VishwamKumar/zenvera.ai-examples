@@ -4,6 +4,9 @@
   "targetSources": [
     "README.md",
     "zenvera-ai-examples.slnx",
+    "global.json",
+    "Directory.Build.props",
+    "Directory.Packages.props",
     ".github/workflows/artifact-retention.yml",
     ".github/workflows/ci.yml",
     "src/Applied/README.md",
@@ -38,7 +41,7 @@
   "checks": [
     "git diff --check",
     "dotnet build zenvera-ai-examples.slnx --configuration Release",
-    "dotnet test zenvera-ai-examples.slnx --configuration Release --no-build"
+    "dotnet test --solution zenvera-ai-examples.slnx --configuration Release --no-build"
   ],
   "boundary": "Read-only review of authorized repository sources. Use synthetic data and the Mock runtime only. Keep private EA materials, logs, secrets, and live data out of public artifacts. Confirm the validation scope before running checks."
 }

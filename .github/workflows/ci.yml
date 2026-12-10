@@ -24,4 +24,4 @@ jobs:
           global-json-file: global.json
       - run: dotnet restore zenvera-ai-examples.slnx
       - run: dotnet build zenvera-ai-examples.slnx --no-restore --configuration Release
-      - run: dotnet test zenvera-ai-examples.slnx --no-build --configuration Release
+      - run: dotnet test --solution zenvera-ai-examples.slnx --no-build --configuration Release

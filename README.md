@@ -3,7 +3,7 @@
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Focused .NET 10 examples for Microsoft.Extensions.AI, RAG, MCP, Microsoft Agent Framework, Aspire chat, and adding AI to an existing app.
+Focused .NET 11 examples for Microsoft.Extensions.AI, RAG, MCP, Microsoft Agent Framework, Aspire chat, and adding AI to an existing app.
 
 These are learning references, not production platform components.
 
@@ -28,7 +28,8 @@ See the [catalog](docs/catalog.md), [learning path](docs/learning-path.md), [pro
 
 ## Prerequisites
 
-- [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET SDK 11](https://dotnet.microsoft.com/download/dotnet/11.0)
+- [Aspire CLI](https://aspire.dev/get-started/install-cli/) for running the Applied and ChatWeb AppHosts
 - Optional: Microsoft Foundry (Azure OpenAI) endpoint and key
 - Optional: Ollama or Foundry Local for `Ai:Provider=Ollama`
 - Docker Desktop or compatible runtime only when ChatWeb uses Foundry or Ollama (Qdrant, and Ollama container)
@@ -39,15 +40,15 @@ The root solution is the CI and “open everything” view. Each area also has a
 
 | Area | Solution | Build | Test |
 |---|---|---|---|
-| All | `zenvera-ai-examples.slnx` | `dotnet build zenvera-ai-examples.slnx` | `dotnet test zenvera-ai-examples.slnx` |
-| Chat | `solutions/zenvera.ai-examples.chat.slnx` | `dotnet build solutions/zenvera.ai-examples.chat.slnx` | `dotnet test solutions/zenvera.ai-examples.chat.slnx` |
-| RAG | `solutions/zenvera.ai-examples.rag.slnx` | `dotnet build solutions/zenvera.ai-examples.rag.slnx` | `dotnet test solutions/zenvera.ai-examples.rag.slnx` |
+| All | `zenvera-ai-examples.slnx` | `dotnet build zenvera-ai-examples.slnx` | `dotnet test --solution zenvera-ai-examples.slnx` |
+| Chat | `solutions/zenvera.ai-examples.chat.slnx` | `dotnet build solutions/zenvera.ai-examples.chat.slnx` | `dotnet test --solution solutions/zenvera.ai-examples.chat.slnx` |
+| RAG | `solutions/zenvera.ai-examples.rag.slnx` | `dotnet build solutions/zenvera.ai-examples.rag.slnx` | `dotnet test --solution solutions/zenvera.ai-examples.rag.slnx` |
 | ChatWeb | `solutions/zenvera.ai-examples.chatweb.slnx` | `dotnet build solutions/zenvera.ai-examples.chatweb.slnx` | — |
-| MCP | `solutions/zenvera.ai-examples.mcp.slnx` | `dotnet build solutions/zenvera.ai-examples.mcp.slnx` | `dotnet test solutions/zenvera.ai-examples.mcp.slnx` |
-| Agent | `solutions/zenvera.ai-examples.agent.slnx` | `dotnet build solutions/zenvera.ai-examples.agent.slnx` | `dotnet test solutions/zenvera.ai-examples.agent.slnx` |
+| MCP | `solutions/zenvera.ai-examples.mcp.slnx` | `dotnet build solutions/zenvera.ai-examples.mcp.slnx` | `dotnet test --solution solutions/zenvera.ai-examples.mcp.slnx` |
+| Agent | `solutions/zenvera.ai-examples.agent.slnx` | `dotnet build solutions/zenvera.ai-examples.agent.slnx` | `dotnet test --solution solutions/zenvera.ai-examples.agent.slnx` |
 | Applied | `solutions/zenvera.ai-examples.applied.slnx` | `dotnet build solutions/zenvera.ai-examples.applied.slnx` | — |
 
-Run commands from the repository root.
+Run commands from the repository root. The test commands use Microsoft.Testing.Platform, selected in `global.json`.
 
 ## Provider configuration
 
