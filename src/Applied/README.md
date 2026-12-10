@@ -13,7 +13,7 @@ AppHost orchestrates API + storefront.
 | `GET /api/product` | All products |
 | `GET /api/product/search/{term}` | Keyword |
 | `GET /api/product/aisearch/{term}` | Semantic |
-| `POST /api/product/discover` | Grounded answer plus matching products |
+| `POST /api/product/discover` | HTTP 200 with `answer` and `products` for a valid question. A null, empty, or whitespace-only `question` returns HTTP 400 before semantic search or chat is called. |
 
 SQLite file `catalog.db` is created next to the API on first run.
 
