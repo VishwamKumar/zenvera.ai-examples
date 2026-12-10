@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "repository": "VishwamKumar/zenvera.ai-examples",
+  "targetSources": [
+    "README.md",
+    "zenvera-ai-examples.slnx",
+    ".github/workflows/artifact-retention.yml",
+    ".github/workflows/ci.yml",
+    "src/Applied/README.md",
+    "src/Applied/Zenvera.AiExamples.Applied.AppHost/AppHost.cs",
+    "src/Applied/Zenvera.AiExamples.Applied.AppHost/Zenvera.AiExamples.Applied.AppHost.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.RestApiHost/Program.cs",
+    "src/Applied/Zenvera.AiExamples.Applied.RestApiHost/Zenvera.AiExamples.Applied.RestApiHost.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.BlazorServerHost/Program.cs",
+    "src/Applied/Zenvera.AiExamples.Applied.BlazorServerHost/Zenvera.AiExamples.Applied.BlazorServerHost.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.Application/Zenvera.AiExamples.Applied.Application.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.Domain/Zenvera.AiExamples.Applied.Domain.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.Infrastructure/Zenvera.AiExamples.Applied.Infrastructure.csproj",
+    "src/Applied/Zenvera.AiExamples.Applied.ServiceDefaults/Zenvera.AiExamples.Applied.ServiceDefaults.csproj",
+    "src/ChatWeb/README.md",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.AppHost/AppHost.cs",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.AppHost/Zenvera.AiExamples.ChatWeb.AppHost.csproj",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.BlazorServerHost/Program.cs",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.BlazorServerHost/Zenvera.AiExamples.ChatWeb.BlazorServerHost.csproj",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.Application/Zenvera.AiExamples.ChatWeb.Application.csproj",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.Infrastructure/Zenvera.AiExamples.ChatWeb.Infrastructure.csproj",
+    "src/ChatWeb/Zenvera.AiExamples.ChatWeb.ServiceDefaults/Zenvera.AiExamples.ChatWeb.ServiceDefaults.csproj",
+    "src/Shared/Zenvera.AiExamples.Shared.Hosting/Zenvera.AiExamples.Shared.Hosting.csproj"
+  ],
+  "capabilities": [
+    "application",
+    "aspire",
+    "blazor-server",
+    "dotnet",
+    "github-actions"
+  ],
+  "eaSources": [],
+  "checks": [
+    "git diff --check",
+    "dotnet build zenvera-ai-examples.slnx --configuration Release",
+    "dotnet test zenvera-ai-examples.slnx --configuration Release --no-build"
+  ],
+  "boundary": "Read-only review of authorized repository sources. Use synthetic data and the Mock runtime only. Keep private EA materials, logs, secrets, and live data out of public artifacts. Confirm the validation scope before running checks."
+}
